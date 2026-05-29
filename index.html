@@ -7,748 +7,155 @@
 <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
   :root {
-    --bg: #0a0a0f;
-    --surface: #111118;
-    --surface2: #1a1a24;
-    --border: rgba(255,255,255,0.07);
-    --border2: rgba(255,255,255,0.15);
-    --accent: #c8ff00;
-    --accent2: #00ffc8;
-    --text: #f0f0f0;
-    --muted: #888;
-    --danger: #ff4444;
-    --font: 'Syne', sans-serif;
-    --mono: 'DM Mono', monospace;
+    --bg: #0a0a0f; --surface: #111118; --surface2: #1a1a24;
+    --border: rgba(255,255,255,0.07); --border2: rgba(255,255,255,0.15);
+    --accent: #c8ff00; --accent2: #00ffc8;
+    --text: #f0f0f0; --muted: #888; --danger: #ff4444;
+    --font: 'Syne', sans-serif; --mono: 'DM Mono', monospace;
   }
-
-  body {
-    background: var(--bg);
-    color: var(--text);
-    font-family: var(--font);
-    min-height: 100vh;
-    overflow-x: hidden;
-  }
-
-  /* NOISE TEXTURE */
+  body { background: var(--bg); color: var(--text); font-family: var(--font); min-height: 100vh; overflow-x: hidden; }
   body::before {
-    content: '';
-    position: fixed;
-    inset: 0;
-    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
-    pointer-events: none;
-    z-index: 0;
+    content: ''; position: fixed; inset: 0; pointer-events: none; z-index: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
   }
+  .wrapper { position: relative; z-index: 1; max-width: 860px; margin: 0 auto; padding: 48px 24px 80px; }
+  header { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 56px; }
+  .logo { font-size: 28px; font-weight: 800; letter-spacing: -1px; color: var(--accent); }
+  .logo span { color: var(--text); opacity: 0.3; }
+  .tagline { font-family: var(--mono); font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 2px; }
 
-  .wrapper {
-    position: relative;
-    z-index: 1;
-    max-width: 860px;
-    margin: 0 auto;
-    padding: 48px 24px 80px;
-  }
-
-  /* HEADER */
-  header {
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    margin-bottom: 56px;
-  }
-
-  .logo {
-    font-size: 28px;
-    font-weight: 800;
-    letter-spacing: -1px;
-    color: var(--accent);
-  }
-
-  .logo span {
-    color: var(--text);
-    opacity: 0.3;
-  }
-
-  .tagline {
-    font-family: var(--mono);
-    font-size: 11px;
-    color: var(--muted);
-    text-transform: uppercase;
-    letter-spacing: 2px;
-  }
-
-  /* UPLOAD ZONE */
   .upload-zone {
-    border: 1.5px dashed var(--border2);
-    border-radius: 20px;
-    padding: 56px 32px;
-    text-align: center;
-    cursor: pointer;
-    transition: all 0.25s ease;
-    background: var(--surface);
-    position: relative;
-    overflow: hidden;
+    border: 1.5px dashed var(--border2); border-radius: 20px; padding: 56px 32px;
+    text-align: center; cursor: pointer; transition: all 0.25s ease;
+    background: var(--surface); position: relative; overflow: hidden;
   }
-
   .upload-zone::before {
-    content: '';
-    position: absolute;
-    inset: 0;
+    content: ''; position: absolute; inset: 0; pointer-events: none;
     background: radial-gradient(ellipse at 50% 120%, rgba(200,255,0,0.04) 0%, transparent 65%);
-    pointer-events: none;
   }
-
-  .upload-zone:hover, .upload-zone.drag-over {
-    border-color: var(--accent);
-    background: rgba(200,255,0,0.03);
-  }
-
-  .upload-zone.drag-over {
-    transform: scale(1.005);
-  }
-
-  .upload-icon {
-    width: 64px;
-    height: 64px;
-    border-radius: 50%;
-    background: rgba(200,255,0,0.1);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    margin: 0 auto 20px;
-    font-size: 28px;
-  }
-
-  .upload-title {
-    font-size: 20px;
-    font-weight: 700;
-    margin-bottom: 8px;
-  }
-
-  .upload-sub {
-    font-family: var(--mono);
-    font-size: 12px;
-    color: var(--muted);
-  }
-
-  .upload-sub span {
-    color: var(--accent);
-  }
-
+  .upload-zone:hover, .upload-zone.drag-over { border-color: var(--accent); background: rgba(200,255,0,0.03); }
+  .upload-zone.drag-over { transform: scale(1.005); }
+  .upload-icon { width: 64px; height: 64px; border-radius: 50%; background: rgba(200,255,0,0.1); display: flex; align-items: center; justify-content: center; margin: 0 auto 20px; font-size: 28px; }
+  .upload-title { font-size: 20px; font-weight: 700; margin-bottom: 8px; }
+  .upload-sub { font-family: var(--mono); font-size: 12px; color: var(--muted); }
+  .upload-sub span { color: var(--accent); }
   #file-input { display: none; }
 
-  /* FILE INFO */
-  .file-info {
-    display: none;
-    background: var(--surface);
-    border: 1px solid var(--border2);
-    border-radius: 16px;
-    padding: 20px 24px;
-    margin-top: 16px;
-    align-items: center;
-    gap: 16px;
-  }
-
+  .file-info { display: none; background: var(--surface); border: 1px solid var(--border2); border-radius: 16px; padding: 20px 24px; margin-top: 16px; align-items: center; gap: 16px; }
   .file-info.show { display: flex; }
-
-  .file-icon {
-    width: 44px;
-    height: 44px;
-    border-radius: 10px;
-    background: rgba(200,255,0,0.12);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 20px;
-    flex-shrink: 0;
-  }
-
+  .file-icon { width: 44px; height: 44px; border-radius: 10px; background: rgba(200,255,0,0.12); display: flex; align-items: center; justify-content: center; font-size: 20px; flex-shrink: 0; }
   .file-details { flex: 1; min-width: 0; }
-
-  .file-name {
-    font-weight: 600;
-    font-size: 15px;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    margin-bottom: 4px;
-  }
-
-  .file-meta {
-    font-family: var(--mono);
-    font-size: 11px;
-    color: var(--muted);
-  }
-
-  .file-remove {
-    background: none;
-    border: 1px solid rgba(255,68,68,0.3);
-    color: var(--danger);
-    border-radius: 8px;
-    padding: 6px 12px;
-    font-size: 12px;
-    cursor: pointer;
-    font-family: var(--mono);
-    transition: all 0.2s;
-  }
-
+  .file-name { font-weight: 600; font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-bottom: 4px; }
+  .file-meta { font-family: var(--mono); font-size: 11px; color: var(--muted); }
+  .file-remove { background: none; border: 1px solid rgba(255,68,68,0.3); color: var(--danger); border-radius: 8px; padding: 6px 12px; font-size: 12px; cursor: pointer; font-family: var(--mono); transition: all 0.2s; }
   .file-remove:hover { background: rgba(255,68,68,0.1); }
 
-  /* DIVIDER */
-  .section-label {
-    font-family: var(--mono);
-    font-size: 11px;
-    text-transform: uppercase;
-    letter-spacing: 3px;
-    color: var(--muted);
-    margin: 40px 0 20px;
-    display: flex;
-    align-items: center;
-    gap: 12px;
-  }
+  .section-label { font-family: var(--mono); font-size: 11px; text-transform: uppercase; letter-spacing: 3px; color: var(--muted); margin: 40px 0 20px; display: flex; align-items: center; gap: 12px; }
+  .section-label::after { content: ''; flex: 1; height: 1px; background: var(--border); }
 
-  .section-label::after {
-    content: '';
-    flex: 1;
-    height: 1px;
-    background: var(--border);
-  }
+  .templates-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 12px; }
+  .template-btn { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 16px 12px; cursor: pointer; text-align: center; transition: all 0.2s; position: relative; overflow: hidden; }
+  .template-btn:hover { border-color: var(--border2); background: var(--surface2); }
+  .template-btn.active { border-color: var(--accent); background: rgba(200,255,0,0.06); }
+  .template-btn.active::before { content: ''; position: absolute; inset: 0; background: radial-gradient(circle at 50% 0%, rgba(200,255,0,0.08) 0%, transparent 70%); }
+  .t-duration { font-size: 22px; font-weight: 800; color: var(--accent); line-height: 1; margin-bottom: 4px; }
+  .t-label { font-family: var(--mono); font-size: 10px; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 8px; }
+  .t-speed { font-family: var(--mono); font-size: 13px; font-weight: 500; color: var(--text); background: rgba(255,255,255,0.05); border-radius: 6px; padding: 3px 8px; display: inline-block; }
+  .template-btn.active .t-speed { background: rgba(200,255,0,0.15); color: var(--accent); }
 
-  /* TEMPLATES */
-  .templates-grid {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 12px;
-    margin-bottom: 12px;
-  }
-
-  .template-btn {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 14px;
-    padding: 16px 12px;
-    cursor: pointer;
-    text-align: center;
-    transition: all 0.2s;
-    position: relative;
-    overflow: hidden;
-  }
-
-  .template-btn:hover {
-    border-color: var(--border2);
-    background: var(--surface2);
-  }
-
-  .template-btn.active {
-    border-color: var(--accent);
-    background: rgba(200,255,0,0.06);
-  }
-
-  .template-btn.active::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: radial-gradient(circle at 50% 0%, rgba(200,255,0,0.08) 0%, transparent 70%);
-  }
-
-  .t-duration {
-    font-size: 22px;
-    font-weight: 800;
-    color: var(--accent);
-    line-height: 1;
-    margin-bottom: 4px;
-  }
-
-  .template-btn.active .t-duration { color: var(--accent); }
-
-  .t-label {
-    font-family: var(--mono);
-    font-size: 10px;
-    color: var(--muted);
-    text-transform: uppercase;
-    letter-spacing: 1px;
-    margin-bottom: 8px;
-  }
-
-  .t-speed {
-    font-family: var(--mono);
-    font-size: 13px;
-    font-weight: 500;
-    color: var(--text);
-    background: rgba(255,255,255,0.05);
-    border-radius: 6px;
-    padding: 3px 8px;
-    display: inline-block;
-  }
-
-  .template-btn.active .t-speed {
-    background: rgba(200,255,0,0.15);
-    color: var(--accent);
-  }
-
-  /* CUSTOM SPEED PANEL */
-  .speed-panel {
-    background: var(--surface);
-    border: 1px solid var(--border2);
-    border-radius: 20px;
-    padding: 28px;
-    margin-bottom: 12px;
-  }
-
-  .speed-header {
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    margin-bottom: 24px;
-  }
-
-  .speed-display {
-    display: flex;
-    align-items: baseline;
-    gap: 6px;
-  }
-
-  .speed-value {
-    font-size: 56px;
-    font-weight: 800;
-    line-height: 1;
-    color: var(--accent);
-    font-variant-numeric: tabular-nums;
-    transition: all 0.15s;
-  }
-
-  .speed-unit {
-    font-family: var(--mono);
-    font-size: 16px;
-    color: var(--muted);
-  }
-
-  .speed-info {
-    text-align: right;
-  }
-
-  .speed-result-label {
-    font-family: var(--mono);
-    font-size: 11px;
-    color: var(--muted);
-    text-transform: uppercase;
-    letter-spacing: 2px;
-    margin-bottom: 4px;
-  }
-
-  .speed-result-value {
-    font-size: 22px;
-    font-weight: 700;
-    color: var(--accent2);
-    font-variant-numeric: tabular-nums;
-  }
-
-  .speed-range {
-    -webkit-appearance: none;
-    width: 100%;
-    height: 6px;
-    border-radius: 3px;
-    background: var(--surface2);
-    outline: none;
-    margin-bottom: 12px;
-    cursor: pointer;
-    position: relative;
-  }
-
-  .speed-range::-webkit-slider-thumb {
-    -webkit-appearance: none;
-    width: 22px;
-    height: 22px;
-    border-radius: 50%;
-    background: var(--accent);
-    cursor: pointer;
-    box-shadow: 0 0 12px rgba(200,255,0,0.4);
-    transition: transform 0.15s;
-  }
-
+  .speed-panel { background: var(--surface); border: 1px solid var(--border2); border-radius: 20px; padding: 28px; margin-bottom: 12px; }
+  .speed-header { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 24px; }
+  .speed-display { display: flex; align-items: baseline; gap: 6px; }
+  .speed-value { font-size: 56px; font-weight: 800; line-height: 1; color: var(--accent); font-variant-numeric: tabular-nums; transition: all 0.15s; }
+  .speed-unit { font-family: var(--mono); font-size: 16px; color: var(--muted); }
+  .speed-info { text-align: right; }
+  .speed-result-label { font-family: var(--mono); font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 2px; margin-bottom: 4px; }
+  .speed-result-value { font-size: 22px; font-weight: 700; color: var(--accent2); font-variant-numeric: tabular-nums; }
+  .speed-range { -webkit-appearance: none; width: 100%; height: 6px; border-radius: 3px; background: var(--surface2); outline: none; margin-bottom: 12px; cursor: pointer; }
+  .speed-range::-webkit-slider-thumb { -webkit-appearance: none; width: 22px; height: 22px; border-radius: 50%; background: var(--accent); cursor: pointer; box-shadow: 0 0 12px rgba(200,255,0,0.4); transition: transform 0.15s; }
   .speed-range::-webkit-slider-thumb:hover { transform: scale(1.2); }
-
-  .speed-range::-moz-range-thumb {
-    width: 22px;
-    height: 22px;
-    border-radius: 50%;
-    background: var(--accent);
-    cursor: pointer;
-    border: none;
-    box-shadow: 0 0 12px rgba(200,255,0,0.4);
-  }
-
-  .range-labels {
-    display: flex;
-    justify-content: space-between;
-    font-family: var(--mono);
-    font-size: 10px;
-    color: var(--muted);
-    padding: 0 2px;
-  }
-
-  /* DURATION INPUT */
-  .duration-mode {
-    display: flex;
-    gap: 12px;
-    margin-top: 20px;
-    padding-top: 20px;
-    border-top: 1px solid var(--border);
-    align-items: center;
-    flex-wrap: wrap;
-  }
-
-  .dur-label {
-    font-family: var(--mono);
-    font-size: 11px;
-    color: var(--muted);
-    text-transform: uppercase;
-    letter-spacing: 2px;
-    flex-shrink: 0;
-  }
-
-  .dur-input-wrap {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    background: var(--surface2);
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    padding: 8px 14px;
-  }
-
+  .speed-range::-moz-range-thumb { width: 22px; height: 22px; border-radius: 50%; background: var(--accent); cursor: pointer; border: none; }
+  .range-labels { display: flex; justify-content: space-between; font-family: var(--mono); font-size: 10px; color: var(--muted); padding: 0 2px; }
+  .duration-mode { display: flex; gap: 12px; margin-top: 20px; padding-top: 20px; border-top: 1px solid var(--border); align-items: center; flex-wrap: wrap; }
+  .dur-label { font-family: var(--mono); font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 2px; flex-shrink: 0; }
+  .dur-input-wrap { display: flex; align-items: center; gap: 8px; background: var(--surface2); border: 1px solid var(--border); border-radius: 10px; padding: 8px 14px; }
   .dur-input-wrap:focus-within { border-color: var(--accent); }
+  .dur-input { background: none; border: none; outline: none; color: var(--text); font-family: var(--mono); font-size: 15px; font-weight: 500; width: 44px; text-align: center; }
+  .dur-sep { font-family: var(--mono); color: var(--muted); font-size: 16px; }
+  .dur-hint { font-family: var(--mono); font-size: 11px; color: var(--muted); flex: 1; }
 
-  .dur-input {
-    background: none;
-    border: none;
-    outline: none;
-    color: var(--text);
-    font-family: var(--mono);
-    font-size: 15px;
-    font-weight: 500;
-    width: 44px;
-    text-align: center;
+  /* MP3 INFO BADGE */
+  .mp3-badge {
+    display: flex; align-items: center; gap: 10px;
+    background: rgba(0,255,200,0.06); border: 1px solid rgba(0,255,200,0.2);
+    border-radius: 12px; padding: 12px 16px; margin-bottom: 12px; flex-wrap: wrap;
   }
+  .mp3-badge-icon { font-size: 18px; }
+  .mp3-badge-text { font-family: var(--mono); font-size: 12px; color: var(--accent2); flex: 1; }
+  .mp3-badge-detail { font-family: var(--mono); font-size: 11px; color: var(--muted); }
+  .bitrate-pill { background: rgba(0,255,200,0.15); color: var(--accent2); font-family: var(--mono); font-size: 12px; padding: 3px 10px; border-radius: 20px; white-space: nowrap; }
 
-  .dur-sep {
-    font-family: var(--mono);
-    color: var(--muted);
-    font-size: 16px;
-  }
-
-  .dur-hint {
-    font-family: var(--mono);
-    font-size: 11px;
-    color: var(--muted);
-    flex: 1;
-  }
-
-  /* WAVEFORM */
-  .waveform-wrap {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 16px;
-    padding: 20px;
-    margin-bottom: 12px;
-    display: none;
-  }
-
+  .waveform-wrap { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 20px; margin-bottom: 12px; display: none; }
   .waveform-wrap.show { display: block; }
-
-  .waveform-canvas {
-    width: 100%;
-    height: 80px;
-    display: block;
-  }
-
-  .playback-row {
-    display: flex;
-    align-items: center;
-    gap: 16px;
-    margin-top: 14px;
-  }
-
-  .play-btn {
-    width: 40px;
-    height: 40px;
-    border-radius: 50%;
-    background: var(--accent);
-    border: none;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 16px;
-    transition: transform 0.15s, box-shadow 0.15s;
-    flex-shrink: 0;
-  }
-
-  .play-btn:hover {
-    transform: scale(1.08);
-    box-shadow: 0 0 20px rgba(200,255,0,0.35);
-  }
-
-  .time-display {
-    font-family: var(--mono);
-    font-size: 13px;
-    color: var(--muted);
-    flex: 1;
-  }
-
+  .waveform-canvas { width: 100%; height: 80px; display: block; }
+  .playback-row { display: flex; align-items: center; gap: 16px; margin-top: 14px; }
+  .play-btn { width: 40px; height: 40px; border-radius: 50%; background: var(--accent); border: none; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 16px; transition: transform 0.15s, box-shadow 0.15s; flex-shrink: 0; }
+  .play-btn:hover { transform: scale(1.08); box-shadow: 0 0 20px rgba(200,255,0,0.35); }
+  .time-display { font-family: var(--mono); font-size: 13px; color: var(--muted); flex: 1; }
   .time-display span { color: var(--text); }
 
-  /* PROCESS BUTTON */
-  .process-btn {
-    width: 100%;
-    padding: 18px;
-    border-radius: 16px;
-    background: var(--accent);
-    color: #0a0a0f;
-    font-family: var(--font);
-    font-size: 16px;
-    font-weight: 700;
-    border: none;
-    cursor: pointer;
-    letter-spacing: 0.5px;
-    transition: all 0.2s;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 10px;
-    margin-top: 32px;
-  }
+  .process-btn { width: 100%; padding: 18px; border-radius: 16px; background: var(--accent); color: #0a0a0f; font-family: var(--font); font-size: 16px; font-weight: 700; border: none; cursor: pointer; letter-spacing: 0.5px; transition: all 0.2s; display: flex; align-items: center; justify-content: center; gap: 10px; margin-top: 32px; }
+  .process-btn:disabled { background: var(--surface2); color: var(--muted); cursor: not-allowed; }
+  .process-btn:not(:disabled):hover { background: #d4ff1a; box-shadow: 0 0 32px rgba(200,255,0,0.3); transform: translateY(-1px); }
 
-  .process-btn:disabled {
-    background: var(--surface2);
-    color: var(--muted);
-    cursor: not-allowed;
-  }
-
-  .process-btn:not(:disabled):hover {
-    background: #d4ff1a;
-    box-shadow: 0 0 32px rgba(200,255,0,0.3);
-    transform: translateY(-1px);
-  }
-
-  /* PROGRESS */
-  .progress-wrap {
-    display: none;
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 16px;
-    padding: 24px;
-    margin-top: 16px;
-  }
-
+  .progress-wrap { display: none; background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 24px; margin-top: 16px; }
   .progress-wrap.show { display: block; }
+  .progress-label { display: flex; justify-content: space-between; font-family: var(--mono); font-size: 12px; color: var(--muted); margin-bottom: 10px; }
+  .progress-bar-bg { height: 6px; background: var(--surface2); border-radius: 3px; overflow: hidden; }
+  .progress-bar-fill { height: 100%; background: var(--accent); border-radius: 3px; width: 0%; transition: width 0.3s ease; box-shadow: 0 0 8px rgba(200,255,0,0.5); }
+  .progress-status { font-family: var(--mono); font-size: 11px; color: var(--muted); margin-top: 8px; text-align: center; letter-spacing: 1px; }
 
-  .progress-label {
-    display: flex;
-    justify-content: space-between;
-    font-family: var(--mono);
-    font-size: 12px;
-    color: var(--muted);
-    margin-bottom: 10px;
-  }
+  .result-wrap { display: none; background: var(--surface); border: 1px solid rgba(0,255,200,0.25); border-radius: 20px; padding: 28px; margin-top: 16px; position: relative; overflow: hidden; }
+  .result-wrap::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 0%, rgba(0,255,200,0.05) 0%, transparent 60%); pointer-events: none; }
+  .result-wrap.show { display: block; animation: fadeIn 0.4s ease forwards; }
+  .result-title { font-size: 18px; font-weight: 700; color: var(--accent2); margin-bottom: 16px; display: flex; align-items: center; gap: 8px; }
+  .result-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 20px; }
+  .stat-card { background: rgba(255,255,255,0.04); border-radius: 12px; padding: 14px; text-align: center; }
+  .stat-val { font-size: 20px; font-weight: 800; color: var(--accent2); line-height: 1; margin-bottom: 4px; font-variant-numeric: tabular-nums; }
+  .stat-lbl { font-family: var(--mono); font-size: 10px; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; }
+  .download-btn { width: 100%; padding: 16px; border-radius: 14px; background: rgba(0,255,200,0.1); border: 1px solid rgba(0,255,200,0.3); color: var(--accent2); font-family: var(--font); font-size: 15px; font-weight: 700; cursor: pointer; transition: all 0.2s; display: flex; align-items: center; justify-content: center; gap: 10px; letter-spacing: 0.5px; }
+  .download-btn:hover { background: rgba(0,255,200,0.18); border-color: var(--accent2); box-shadow: 0 0 24px rgba(0,255,200,0.2); }
 
-  .progress-bar-bg {
-    height: 6px;
-    background: var(--surface2);
-    border-radius: 3px;
-    overflow: hidden;
-  }
+  .codec-notice { font-family: var(--mono); font-size: 11px; color: var(--muted); text-align: center; margin-top: 8px; }
+  .codec-notice span { color: var(--accent); }
 
-  .progress-bar-fill {
-    height: 100%;
-    background: var(--accent);
-    border-radius: 3px;
-    width: 0%;
-    transition: width 0.3s ease;
-    box-shadow: 0 0 8px rgba(200,255,0,0.5);
-  }
-
-  .progress-status {
-    font-family: var(--mono);
-    font-size: 11px;
-    color: var(--muted);
-    margin-top: 8px;
-    text-align: center;
-    letter-spacing: 1px;
-  }
-
-  /* RESULT */
-  .result-wrap {
-    display: none;
-    background: var(--surface);
-    border: 1px solid rgba(0,255,200,0.25);
-    border-radius: 20px;
-    padding: 28px;
-    margin-top: 16px;
-    position: relative;
-    overflow: hidden;
-  }
-
-  .result-wrap::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: radial-gradient(ellipse at 50% 0%, rgba(0,255,200,0.05) 0%, transparent 60%);
-    pointer-events: none;
-  }
-
-  .result-wrap.show { display: block; }
-
-  .result-title {
-    font-size: 18px;
-    font-weight: 700;
-    color: var(--accent2);
-    margin-bottom: 16px;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-  }
-
-  .result-stats {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 12px;
-    margin-bottom: 20px;
-  }
-
-  .stat-card {
-    background: rgba(255,255,255,0.04);
-    border-radius: 12px;
-    padding: 14px;
-    text-align: center;
-  }
-
-  .stat-val {
-    font-size: 24px;
-    font-weight: 800;
-    color: var(--accent2);
-    line-height: 1;
-    margin-bottom: 4px;
-    font-variant-numeric: tabular-nums;
-  }
-
-  .stat-lbl {
-    font-family: var(--mono);
-    font-size: 10px;
-    color: var(--muted);
-    text-transform: uppercase;
-    letter-spacing: 1px;
-  }
-
-  .download-btn {
-    width: 100%;
-    padding: 16px;
-    border-radius: 14px;
-    background: rgba(0,255,200,0.1);
-    border: 1px solid rgba(0,255,200,0.3);
-    color: var(--accent2);
-    font-family: var(--font);
-    font-size: 15px;
-    font-weight: 700;
-    cursor: pointer;
-    transition: all 0.2s;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 10px;
-    letter-spacing: 0.5px;
-  }
-
-  .download-btn:hover {
-    background: rgba(0,255,200,0.18);
-    border-color: var(--accent2);
-    box-shadow: 0 0 24px rgba(0,255,200,0.2);
-  }
-
-  /* FOOTER */
-  footer {
-    margin-top: 80px;
-    padding-top: 24px;
-    border-top: 1px solid var(--border);
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-  }
-
-  .credit {
-    font-family: var(--mono);
-    font-size: 12px;
-    color: var(--muted);
-  }
-
+  footer { margin-top: 80px; padding-top: 24px; border-top: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; }
+  .credit { font-family: var(--mono); font-size: 12px; color: var(--muted); }
   .credit span { color: var(--accent); font-weight: 500; }
+  .version { font-family: var(--mono); font-size: 11px; color: rgba(255,255,255,0.15); }
 
-  .version {
-    font-family: var(--mono);
-    font-size: 11px;
-    color: rgba(255,255,255,0.15);
-  }
-
-  /* TOAST */
-  .toast {
-    position: fixed;
-    bottom: 32px;
-    right: 32px;
-    background: var(--surface2);
-    border: 1px solid var(--border2);
-    border-radius: 12px;
-    padding: 14px 20px;
-    font-family: var(--mono);
-    font-size: 13px;
-    color: var(--text);
-    transform: translateY(100px);
-    opacity: 0;
-    transition: all 0.3s ease;
-    z-index: 1000;
-  }
-
-  .toast.show {
-    transform: translateY(0);
-    opacity: 1;
-  }
-
+  .toast { position: fixed; bottom: 32px; right: 32px; background: var(--surface2); border: 1px solid var(--border2); border-radius: 12px; padding: 14px 20px; font-family: var(--mono); font-size: 13px; color: var(--text); transform: translateY(100px); opacity: 0; transition: all 0.3s ease; z-index: 1000; }
+  .toast.show { transform: translateY(0); opacity: 1; }
   .toast.success { border-color: rgba(200,255,0,0.4); color: var(--accent); }
   .toast.error { border-color: rgba(255,68,68,0.4); color: var(--danger); }
 
-  /* RESPONSIVE */
   @media (max-width: 600px) {
     .templates-grid { grid-template-columns: repeat(2, 1fr); }
     .result-stats { grid-template-columns: repeat(2, 1fr); }
     .speed-value { font-size: 42px; }
     header { flex-direction: column; gap: 8px; }
   }
-
-  /* ANIMATIONS */
-  @keyframes pulse-glow {
-    0%, 100% { box-shadow: 0 0 12px rgba(200,255,0,0.3); }
-    50% { box-shadow: 0 0 24px rgba(200,255,0,0.6); }
-  }
-
-  .processing .play-btn { animation: pulse-glow 1.2s ease-in-out infinite; }
-
-  @keyframes fadeIn {
-    from { opacity: 0; transform: translateY(12px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
-
-  .result-wrap.show { animation: fadeIn 0.4s ease forwards; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
 </style>
 </head>
 <body>
-
 <div class="wrapper">
-
   <header>
     <div class="logo">KAWARA<span>.</span></div>
     <div class="tagline">Audio Speed Studio</div>
   </header>
 
-  <!-- UPLOAD -->
   <div class="upload-zone" id="uploadZone">
     <input type="file" id="file-input" accept="audio/*">
     <div class="upload-icon">🎵</div>
@@ -766,27 +173,18 @@
     <button class="file-remove" id="removeBtn">✕ Hapus</button>
   </div>
 
-  <!-- WAVEFORM PREVIEW -->
   <div class="waveform-wrap" id="waveformWrap">
     <canvas class="waveform-canvas" id="waveCanvas"></canvas>
     <div class="playback-row">
       <button class="play-btn" id="playBtn">▶</button>
-      <div class="time-display">
-        <span id="curTime">0:00</span> / <span id="totalTime">0:00</span>
-      </div>
+      <div class="time-display"><span id="curTime">0:00</span> / <span id="totalTime">0:00</span></div>
     </div>
   </div>
 
-  <!-- TEMPLATES -->
   <div class="section-label">Template Durasi Cepat</div>
+  <div class="templates-grid" id="templatesGrid"></div>
 
-  <div class="templates-grid" id="templatesGrid">
-    <!-- Diisi JS -->
-  </div>
-
-  <!-- SPEED CONTROL -->
   <div class="section-label">Atur Kecepatan Manual</div>
-
   <div class="speed-panel">
     <div class="speed-header">
       <div class="speed-display">
@@ -798,146 +196,146 @@
         <div class="speed-result-value" id="resultDuration">— : —</div>
       </div>
     </div>
-
-    <input type="range" class="speed-range" id="speedRange"
-           min="0.5" max="4.0" step="0.05" value="1.0">
-
+    <input type="range" class="speed-range" id="speedRange" min="0.5" max="4.0" step="0.05" value="1.0">
     <div class="range-labels">
-      <span>0.5× (Lebih Lambat)</span>
-      <span>1.0× Normal</span>
-      <span>4.0× (Super Cepat)</span>
+      <span>0.5× (Lambat)</span><span>1.0× Normal</span><span>4.0× (Cepat)</span>
     </div>
-
     <div class="duration-mode">
       <div class="dur-label">Target Durasi</div>
       <div class="dur-input-wrap">
-        <input type="number" class="dur-input" id="targetMin" min="0" max="999" value="" placeholder="mm">
+        <input type="number" class="dur-input" id="targetMin" min="0" max="999" placeholder="mm">
         <span class="dur-sep">:</span>
-        <input type="number" class="dur-input" id="targetSec" min="0" max="59" value="" placeholder="ss">
+        <input type="number" class="dur-input" id="targetSec" min="0" max="59" placeholder="ss">
       </div>
       <div class="dur-hint">→ kecepatan otomatis dihitung</div>
     </div>
   </div>
 
-  <!-- PROCESS -->
-  <button class="process-btn" id="processBtn" disabled>
-    ⚡ Export &amp; Download
-  </button>
+  <!-- MP3 COMPRESS INFO -->
+  <div class="mp3-badge" id="mp3Badge">
+    <div class="mp3-badge-icon">🗜️</div>
+    <div>
+      <div class="mp3-badge-text">Output: MP3 · Auto-compress ≤ 20MB</div>
+      <div class="mp3-badge-detail">Bitrate dihitung otomatis sesuai durasi</div>
+    </div>
+    <div class="bitrate-pill" id="bitratePill">— kbps</div>
+  </div>
 
-  <!-- PROGRESS -->
+  <button class="process-btn" id="processBtn" disabled>⚡ Export &amp; Download MP3</button>
+
   <div class="progress-wrap" id="progressWrap">
     <div class="progress-label">
       <span id="progressLabel">Memproses audio...</span>
       <span id="progressPct">0%</span>
     </div>
-    <div class="progress-bar-bg">
-      <div class="progress-bar-fill" id="progressFill"></div>
-    </div>
-    <div class="progress-status" id="progressStatus">MENGUBAH KECEPATAN AUDIO...</div>
+    <div class="progress-bar-bg"><div class="progress-bar-fill" id="progressFill"></div></div>
+    <div class="progress-status" id="progressStatus">MENYIAPKAN...</div>
   </div>
 
-  <!-- RESULT -->
   <div class="result-wrap" id="resultWrap">
-    <div class="result-title">✅ Selesai! Audio Siap</div>
+    <div class="result-title">✅ Selesai! MP3 Siap Download</div>
     <div class="result-stats" id="resultStats"></div>
-    <button class="download-btn" id="downloadBtn">
-      ⬇ Download Audio
-    </button>
+    <button class="download-btn" id="downloadBtn">⬇ Download MP3 (≤ 20MB)</button>
+    <div class="codec-notice" id="codecNotice"></div>
   </div>
 
   <footer>
     <div class="credit">Built by <span>KAWARA</span> · Audio Speed Studio</div>
-    <div class="version">v1.0.0</div>
+    <div class="version">v2.0.0</div>
   </footer>
-
 </div>
 
-<!-- TOAST -->
 <div class="toast" id="toast"></div>
 
 <script>
 // ============================================================
 // STATE
 // ============================================================
-let audioFile = null;
-let audioBuffer = null;
-let audioDuration = 0; // seconds
-let currentSpeed = 1.0;
-let audioCtx = null;
-let sourceNode = null;
-let isPlaying = false;
-let startOffset = 0;
-let startTime = 0;
-let outputBlob = null;
-let playbackInterval = null;
+let audioFile = null, audioBuffer = null, audioDuration = 0;
+let currentSpeed = 1.0, audioCtx = null, sourceNode = null;
+let isPlaying = false, startOffset = 0, startTime = 0;
+let outputBlob = null, outputExt = 'mp3', playbackInterval = null;
+
+const MAX_MB = 20;
+const BITRATE_STEPS = [320, 256, 192, 128, 96, 64, 48, 32];
 
 const TEMPLATES = [
-  { label: '3 Menit',  mins: 3,  color: '#c8ff00' },
-  { label: '5 Menit',  mins: 5,  color: '#c8ff00' },
-  { label: '7 Menit',  mins: 7,  color: '#00ffc8' },
-  { label: '10 Menit', mins: 10, color: '#00ffc8' },
+  { label: '3 Menit', mins: 3 },
+  { label: '5 Menit', mins: 5 },
+  { label: '7 Menit', mins: 7 },
+  { label: '10 Menit', mins: 10 },
 ];
+
+// ============================================================
+// BITRATE CALC — target ≤ 20MB
+// ============================================================
+function calcBitrate(durationSecs) {
+  const maxBits = MAX_MB * 1024 * 1024 * 8;
+  const idealKbps = maxBits / durationSecs / 1000;
+  for (const b of BITRATE_STEPS) {
+    if (b <= idealKbps) return b;
+  }
+  return 32;
+}
+
+function estimateSize(durationSecs, bitrateKbps) {
+  return (bitrateKbps * 1000 * durationSecs) / 8 / (1024 * 1024);
+}
 
 // ============================================================
 // DOM REFS
 // ============================================================
-const uploadZone  = document.getElementById('uploadZone');
-const fileInput   = document.getElementById('file-input');
-const fileInfo    = document.getElementById('fileInfo');
-const fileName    = document.getElementById('fileName');
-const fileMeta    = document.getElementById('fileMeta');
-const removeBtn   = document.getElementById('removeBtn');
-const waveformWrap= document.getElementById('waveformWrap');
-const waveCanvas  = document.getElementById('waveCanvas');
-const playBtn     = document.getElementById('playBtn');
-const curTimeEl   = document.getElementById('curTime');
-const totalTimeEl = document.getElementById('totalTime');
-const templatesGrid=document.getElementById('templatesGrid');
-const speedRange  = document.getElementById('speedRange');
-const speedDisplay= document.getElementById('speedDisplay');
+const uploadZone   = document.getElementById('uploadZone');
+const fileInput    = document.getElementById('file-input');
+const fileInfo     = document.getElementById('fileInfo');
+const fileName     = document.getElementById('fileName');
+const fileMeta     = document.getElementById('fileMeta');
+const removeBtn    = document.getElementById('removeBtn');
+const waveformWrap = document.getElementById('waveformWrap');
+const waveCanvas   = document.getElementById('waveCanvas');
+const playBtn      = document.getElementById('playBtn');
+const curTimeEl    = document.getElementById('curTime');
+const totalTimeEl  = document.getElementById('totalTime');
+const templatesGrid= document.getElementById('templatesGrid');
+const speedRange   = document.getElementById('speedRange');
+const speedDisplay = document.getElementById('speedDisplay');
 const resultDuration=document.getElementById('resultDuration');
-const targetMin   = document.getElementById('targetMin');
-const targetSec   = document.getElementById('targetSec');
-const processBtn  = document.getElementById('processBtn');
-const progressWrap= document.getElementById('progressWrap');
-const progressFill= document.getElementById('progressFill');
-const progressPct = document.getElementById('progressPct');
-const progressLabel=document.getElementById('progressLabel');
+const targetMin    = document.getElementById('targetMin');
+const targetSec    = document.getElementById('targetSec');
+const bitratePill  = document.getElementById('bitratePill');
+const processBtn   = document.getElementById('processBtn');
+const progressWrap = document.getElementById('progressWrap');
+const progressFill = document.getElementById('progressFill');
+const progressPct  = document.getElementById('progressPct');
 const progressStatus=document.getElementById('progressStatus');
-const resultWrap  = document.getElementById('resultWrap');
-const resultStats = document.getElementById('resultStats');
-const downloadBtn = document.getElementById('downloadBtn');
-const toast       = document.getElementById('toast');
+const resultWrap   = document.getElementById('resultWrap');
+const resultStats  = document.getElementById('resultStats');
+const downloadBtn  = document.getElementById('downloadBtn');
+const codecNotice  = document.getElementById('codecNotice');
+const toast        = document.getElementById('toast');
 
 // ============================================================
-// TEMPLATES RENDER
+// TEMPLATES
 // ============================================================
 function renderTemplates() {
   templatesGrid.innerHTML = '';
   TEMPLATES.forEach(t => {
     const targetSecs = t.mins * 60;
-    const speed = audioDuration > 0 ? (audioDuration / targetSecs).toFixed(2) : '—';
-    const feasible = audioDuration > 0;
+    const speed = audioDuration > 0 ? (audioDuration / targetSecs) : null;
+    const speedStr = speed ? speed.toFixed(2) + '×' : '—';
+    const feasible = speed && speed >= 0.5 && speed <= 4.0;
     const div = document.createElement('div');
-    div.className = 'template-btn';
+    div.className = 'template-btn' + (feasible ? '' : ' disabled-tpl');
     div.dataset.mins = t.mins;
-    div.innerHTML = `
-      <div class="t-duration">${t.mins}m</div>
-      <div class="t-label">${t.label}</div>
-      <div class="t-speed">${feasible ? speed + '×' : '—'}</div>
-    `;
-    div.onclick = () => applyTemplate(t.mins, div);
+    div.innerHTML = `<div class="t-duration">${t.mins}m</div><div class="t-label">${t.label}</div><div class="t-speed">${speedStr}</div>`;
+    div.onclick = () => feasible ? applyTemplate(t.mins, div) : showToast('Kecepatan di luar batas (0.5–4.0×)', 'error');
     templatesGrid.appendChild(div);
   });
 }
 
 function applyTemplate(mins, el) {
   if (!audioDuration) return showToast('Upload audio dulu!', 'error');
-  const targetSecs = mins * 60;
-  const speed = audioDuration / targetSecs;
-  if (speed < 0.5 || speed > 4.0) {
-    return showToast(`Kecepatan ${speed.toFixed(2)}× di luar batas (0.5–4.0×)`, 'error');
-  }
+  const speed = audioDuration / (mins * 60);
   setSpeed(speed);
   document.querySelectorAll('.template-btn').forEach(b => b.classList.remove('active'));
   el.classList.add('active');
@@ -951,33 +349,35 @@ function setSpeed(val) {
   speedRange.value = currentSpeed;
   speedDisplay.textContent = currentSpeed.toFixed(2);
   updateResultDuration();
-  renderTemplates();
+  updateBitrateBadge();
 }
 
 function updateResultDuration() {
   if (!audioDuration) { resultDuration.textContent = '— : —'; return; }
-  const secs = audioDuration / currentSpeed;
-  resultDuration.textContent = formatTime(secs);
+  resultDuration.textContent = formatTime(audioDuration / currentSpeed);
+}
+
+function updateBitrateBadge() {
+  if (!audioDuration) { bitratePill.textContent = '— kbps'; return; }
+  const outDur = audioDuration / currentSpeed;
+  const br = calcBitrate(outDur);
+  const est = estimateSize(outDur, br);
+  bitratePill.textContent = br + ' kbps · ~' + est.toFixed(1) + ' MB';
 }
 
 speedRange.addEventListener('input', () => {
   currentSpeed = parseFloat(speedRange.value);
   speedDisplay.textContent = currentSpeed.toFixed(2);
   updateResultDuration();
+  updateBitrateBadge();
   clearTemplateActive();
-  clearTargetInputs();
+  targetMin.value = ''; targetSec.value = '';
 });
 
 function clearTemplateActive() {
   document.querySelectorAll('.template-btn').forEach(b => b.classList.remove('active'));
 }
 
-function clearTargetInputs() {
-  targetMin.value = '';
-  targetSec.value = '';
-}
-
-// Target duration inputs → auto calc speed
 function calcSpeedFromTarget() {
   if (!audioDuration) return;
   const m = parseInt(targetMin.value) || 0;
@@ -985,10 +385,7 @@ function calcSpeedFromTarget() {
   const total = m * 60 + s;
   if (total < 1) return;
   const speed = audioDuration / total;
-  if (speed < 0.5 || speed > 4.0) {
-    showToast(`Kecepatan ${speed.toFixed(2)}× di luar rentang (0.5–4.0×)`, 'error');
-    return;
-  }
+  if (speed < 0.5 || speed > 4.0) { showToast('Kecepatan ' + speed.toFixed(2) + '× di luar batas (0.5–4.0×)', 'error'); return; }
   setSpeed(speed);
   clearTemplateActive();
 }
@@ -1000,30 +397,21 @@ targetSec.addEventListener('change', calcSpeedFromTarget);
 // UPLOAD
 // ============================================================
 uploadZone.addEventListener('click', () => fileInput.click());
-
-uploadZone.addEventListener('dragover', e => {
-  e.preventDefault();
-  uploadZone.classList.add('drag-over');
-});
+uploadZone.addEventListener('dragover', e => { e.preventDefault(); uploadZone.classList.add('drag-over'); });
 uploadZone.addEventListener('dragleave', () => uploadZone.classList.remove('drag-over'));
 uploadZone.addEventListener('drop', e => {
-  e.preventDefault();
-  uploadZone.classList.remove('drag-over');
+  e.preventDefault(); uploadZone.classList.remove('drag-over');
   const f = e.dataTransfer.files[0];
   if (f && f.type.startsWith('audio/')) loadFile(f);
-  else showToast('File harus audio (MP3, WAV, dll)', 'error');
+  else showToast('File harus audio!', 'error');
 });
-
-fileInput.addEventListener('change', () => {
-  if (fileInput.files[0]) loadFile(fileInput.files[0]);
-});
-
+fileInput.addEventListener('change', () => { if (fileInput.files[0]) loadFile(fileInput.files[0]); });
 removeBtn.addEventListener('click', resetAll);
 
 function loadFile(f) {
   audioFile = f;
   fileName.textContent = f.name;
-  fileMeta.textContent = formatBytes(f.size);
+  fileMeta.textContent = formatBytes(f.size) + ' · ' + f.type;
   fileInfo.classList.add('show');
   uploadZone.style.display = 'none';
   resultWrap.classList.remove('show');
@@ -1042,11 +430,10 @@ function loadFile(f) {
       waveformWrap.classList.add('show');
       renderTemplates();
       updateResultDuration();
+      updateBitrateBadge();
       processBtn.disabled = false;
       showToast('Audio berhasil dimuat ✓', 'success');
-    } catch(err) {
-      showToast('Gagal decode audio: ' + err.message, 'error');
-    }
+    } catch(err) { showToast('Gagal decode: ' + err.message, 'error'); }
   };
   reader.readAsArrayBuffer(f);
 }
@@ -1055,30 +442,19 @@ function loadFile(f) {
 // WAVEFORM
 // ============================================================
 function drawWaveform(buf) {
-  const canvas = waveCanvas;
   const dpr = window.devicePixelRatio || 1;
-  const W = canvas.parentElement.clientWidth - 40;
-  const H = 80;
-  canvas.width  = W * dpr;
-  canvas.height = H * dpr;
-  canvas.style.width  = W + 'px';
-  canvas.style.height = H + 'px';
-  const ctx = canvas.getContext('2d');
+  const W = waveCanvas.parentElement.clientWidth - 40, H = 80;
+  waveCanvas.width = W * dpr; waveCanvas.height = H * dpr;
+  waveCanvas.style.width = W + 'px'; waveCanvas.style.height = H + 'px';
+  const ctx = waveCanvas.getContext('2d');
   ctx.scale(dpr, dpr);
-
   const data = buf.getChannelData(0);
   const step = Math.ceil(data.length / W);
   ctx.clearRect(0, 0, W, H);
-
   for (let i = 0; i < W; i++) {
     let min = 1, max = -1;
-    for (let j = 0; j < step; j++) {
-      const d = data[i * step + j] || 0;
-      if (d < min) min = d;
-      if (d > max) max = d;
-    }
-    const yMin = (1 + min) / 2 * H;
-    const yMax = (1 + max) / 2 * H;
+    for (let j = 0; j < step; j++) { const d = data[i * step + j] || 0; if (d < min) min = d; if (d > max) max = d; }
+    const yMin = (1 + min) / 2 * H, yMax = (1 + max) / 2 * H;
     const grad = ctx.createLinearGradient(0, yMax, 0, yMin);
     grad.addColorStop(0, 'rgba(200,255,0,0.8)');
     grad.addColorStop(1, 'rgba(0,255,200,0.4)');
@@ -1088,16 +464,14 @@ function drawWaveform(buf) {
 }
 
 // ============================================================
-// PLAYBACK PREVIEW
+// PLAYBACK
 // ============================================================
 playBtn.addEventListener('click', () => {
   if (!audioBuffer || !audioCtx) return;
-  if (isPlaying) stopPlayback();
-  else startPlayback();
+  isPlaying ? stopPlayback() : startPlayback();
 });
 
 function startPlayback() {
-  if (!audioBuffer) return;
   if (audioCtx.state === 'suspended') audioCtx.resume();
   sourceNode = audioCtx.createBufferSource();
   sourceNode.buffer = audioBuffer;
@@ -1105,11 +479,8 @@ function startPlayback() {
   sourceNode.connect(audioCtx.destination);
   sourceNode.start(0, startOffset);
   startTime = audioCtx.currentTime;
-  isPlaying = true;
-  playBtn.textContent = '⏸';
-  sourceNode.onended = () => {
-    if (isPlaying) stopPlayback(true);
-  };
+  isPlaying = true; playBtn.textContent = '⏸';
+  sourceNode.onended = () => { if (isPlaying) stopPlayback(true); };
   playbackInterval = setInterval(() => {
     const elapsed = (audioCtx.currentTime - startTime) * currentSpeed + startOffset;
     curTimeEl.textContent = formatTime(Math.min(elapsed, audioDuration));
@@ -1118,35 +489,26 @@ function startPlayback() {
 
 function stopPlayback(ended = false) {
   if (sourceNode) { try { sourceNode.stop(); } catch(e){} }
-  isPlaying = false;
-  playBtn.textContent = '▶';
+  isPlaying = false; playBtn.textContent = '▶';
   clearInterval(playbackInterval);
-  if (ended) {
-    startOffset = 0;
-    curTimeEl.textContent = '0:00';
-  } else {
-    startOffset = (audioCtx.currentTime - startTime) * currentSpeed + startOffset;
-    startOffset = Math.min(startOffset, audioDuration);
-  }
+  if (ended) { startOffset = 0; curTimeEl.textContent = '0:00'; }
+  else { startOffset = Math.min((audioCtx.currentTime - startTime) * currentSpeed + startOffset, audioDuration); }
 }
 
 // ============================================================
-// PROCESS — OfflineAudioContext
+// PROCESS
 // ============================================================
 processBtn.addEventListener('click', async () => {
   if (!audioBuffer) return;
   if (isPlaying) stopPlayback();
-
   processBtn.disabled = true;
   outputBlob = null;
   resultWrap.classList.remove('show');
   progressWrap.classList.add('show');
   setProgress(0, 'Menyiapkan audio engine...');
-
-  try {
-    await processAudio();
-  } catch(err) {
-    showToast('Gagal proses: ' + err.message, 'error');
+  try { await processAudio(); }
+  catch(err) {
+    showToast('Gagal: ' + err.message, 'error');
     progressWrap.classList.remove('show');
     processBtn.disabled = false;
   }
@@ -1157,123 +519,134 @@ async function processAudio() {
   const sampleRate  = audioBuffer.sampleRate;
   const numChannels = audioBuffer.numberOfChannels;
   const outSamples  = Math.ceil(newDuration * sampleRate);
+  const targetBitrate = calcBitrate(newDuration);
 
-  setProgress(10, 'Membuat buffer output...');
+  setProgress(5, 'Membuat offline audio context...');
   await tick();
 
-  const offlineCtx = new OfflineAudioContext(
-    numChannels,
-    outSamples,
-    sampleRate
-  );
-
+  // --- Step 1: Render pitched audio via OfflineAudioContext ---
+  const offlineCtx = new OfflineAudioContext(numChannels, outSamples, sampleRate);
   const src = offlineCtx.createBufferSource();
   src.buffer = audioBuffer;
   src.playbackRate.value = currentSpeed;
   src.connect(offlineCtx.destination);
   src.start(0);
 
-  setProgress(20, 'Merender audio...');
+  setProgress(15, 'Merender audio ' + currentSpeed.toFixed(2) + '×...');
   await tick();
 
-  // Simulate progress during rendering
-  let fakePct = 20;
+  let fakePct = 15;
   const fakeTimer = setInterval(() => {
-    fakePct = Math.min(fakePct + 3, 85);
-    setProgress(fakePct, 'Merender audio pada ' + currentSpeed.toFixed(2) + '×...');
-  }, 200);
+    fakePct = Math.min(fakePct + 2, 65);
+    setProgress(fakePct, 'Merender audio ' + currentSpeed.toFixed(2) + '×...');
+  }, 150);
 
   const rendered = await offlineCtx.startRendering();
   clearInterval(fakeTimer);
 
-  setProgress(88, 'Mengonversi ke WAV...');
+  setProgress(68, 'Mengompres ke MP3 (' + targetBitrate + ' kbps)...');
   await tick();
 
-  const wavBlob = bufferToWav(rendered);
-  outputBlob = wavBlob;
+  // --- Step 2: Encode to MP3 using MediaRecorder ---
+  const blob = await encodeToMp3(rendered, targetBitrate);
+  outputBlob = blob;
+  outputExt  = blob.type.includes('ogg') ? 'ogg' : blob.type.includes('webm') ? 'webm' : 'mp3';
 
   setProgress(100, 'Selesai! ✓');
   await tick();
 
   setTimeout(() => {
     progressWrap.classList.remove('show');
-    showResult(newDuration, rendered.numberOfChannels, rendered.sampleRate);
+    showResult(newDuration, targetBitrate, blob.size);
     processBtn.disabled = false;
-  }, 600);
+  }, 500);
 }
 
 // ============================================================
-// BUFFER → WAV
+// MP3 ENCODE — MediaRecorder with bitrate control
 // ============================================================
-function bufferToWav(buffer) {
-  const numCh   = buffer.numberOfChannels;
-  const sRate   = buffer.sampleRate;
-  const length  = buffer.length * numCh * 2 + 44;
-  const ab      = new ArrayBuffer(length);
-  const view    = new DataView(ab);
+async function encodeToMp3(audioBuffer, targetKbps) {
+  return new Promise((resolve, reject) => {
+    const sampleRate  = audioBuffer.sampleRate;
+    const numChannels = audioBuffer.numberOfChannels;
+    const ctx = new (window.AudioContext || window.webkitAudioContext)({ sampleRate });
 
-  function writeString(v, off, str) {
-    for (let i = 0; i < str.length; i++) v.setUint8(off + i, str.charCodeAt(i));
-  }
-
-  writeString(view, 0,  'RIFF');
-  view.setUint32 (4,  length - 8, true);
-  writeString(view, 8,  'WAVE');
-  writeString(view, 12, 'fmt ');
-  view.setUint32 (16, 16, true);
-  view.setUint16 (20, 1,  true);
-  view.setUint16 (22, numCh, true);
-  view.setUint32 (24, sRate, true);
-  view.setUint32 (28, sRate * numCh * 2, true);
-  view.setUint16 (32, numCh * 2, true);
-  view.setUint16 (34, 16, true);
-  writeString(view, 36, 'data');
-  view.setUint32 (40, buffer.length * numCh * 2, true);
-
-  let offset = 44;
-  for (let i = 0; i < buffer.length; i++) {
-    for (let ch = 0; ch < numCh; ch++) {
-      const sample = Math.max(-1, Math.min(1, buffer.getChannelData(ch)[i]));
-      view.setInt16(offset, sample < 0 ? sample * 0x8000 : sample * 0x7FFF, true);
-      offset += 2;
+    // Reconstruct AudioBuffer into a new context so we can play it through MediaRecorder
+    const newBuf = ctx.createBuffer(numChannels, audioBuffer.length, sampleRate);
+    for (let ch = 0; ch < numChannels; ch++) {
+      newBuf.copyToChannel(audioBuffer.getChannelData(ch), ch);
     }
-  }
 
-  return new Blob([ab], { type: 'audio/wav' });
+    // Create destination stream
+    const dest = ctx.createMediaStreamDestination();
+    const srcNode = ctx.createBufferSource();
+    srcNode.buffer = newBuf;
+    srcNode.connect(dest);
+
+    // Detect best codec
+    const bitsPerSecond = targetKbps * 1000;
+    const mimeTypes = [
+      'audio/mpeg',
+      'audio/mp4',
+      'audio/webm;codecs=opus',
+      'audio/ogg;codecs=opus',
+      'audio/webm',
+      'audio/ogg',
+    ];
+    let mimeType = '';
+    for (const m of mimeTypes) {
+      if (MediaRecorder.isTypeSupported(m)) { mimeType = m; break; }
+    }
+    if (!mimeType) { reject(new Error('Browser tidak mendukung audio encoding.')); return; }
+
+    const opts = { mimeType, audioBitsPerSecond: bitsPerSecond };
+    let recorder;
+    try { recorder = new MediaRecorder(dest.stream, opts); }
+    catch(e) { reject(e); return; }
+
+    const chunks = [];
+    recorder.ondataavailable = e => { if (e.data && e.data.size > 0) chunks.push(e.data); };
+    recorder.onstop = () => {
+      ctx.close();
+      const blob = new Blob(chunks, { type: mimeType });
+      resolve(blob);
+    };
+    recorder.onerror = e => { ctx.close(); reject(e.error); };
+
+    recorder.start(100); // collect in 100ms chunks
+    srcNode.start(0);
+    srcNode.onended = () => {
+      setTimeout(() => recorder.stop(), 200);
+    };
+  });
 }
 
 // ============================================================
 // RESULT
 // ============================================================
-function showResult(newDurationSecs, channels, sampleRate) {
+function showResult(newDurationSecs, bitrateKbps, blobBytes) {
+  const sizeMB = (blobBytes / (1024 * 1024)).toFixed(1);
   resultStats.innerHTML = `
-    <div class="stat-card">
-      <div class="stat-val">${currentSpeed.toFixed(2)}×</div>
-      <div class="stat-lbl">Kecepatan</div>
-    </div>
-    <div class="stat-card">
-      <div class="stat-val">${formatTime(newDurationSecs)}</div>
-      <div class="stat-lbl">Durasi Baru</div>
-    </div>
-    <div class="stat-card">
-      <div class="stat-val">${formatTime(audioDuration)}</div>
-      <div class="stat-lbl">Durasi Asli</div>
-    </div>
+    <div class="stat-card"><div class="stat-val">${currentSpeed.toFixed(2)}×</div><div class="stat-lbl">Kecepatan</div></div>
+    <div class="stat-card"><div class="stat-val">${formatTime(newDurationSecs)}</div><div class="stat-lbl">Durasi Baru</div></div>
+    <div class="stat-card"><div class="stat-val">${bitrateKbps} kbps</div><div class="stat-lbl">Bitrate</div></div>
+    <div class="stat-card"><div class="stat-val">${sizeMB} MB</div><div class="stat-lbl">Ukuran File</div></div>
   `;
+  const extLabel = outputExt.toUpperCase();
+  codecNotice.innerHTML = `Output format: <span>${extLabel}</span> · Auto-dipilih sesuai browser`;
+  downloadBtn.textContent = '⬇ Download ' + extLabel + ' (' + sizeMB + ' MB)';
   resultWrap.classList.add('show');
-  showToast('Export berhasil! Siap download.', 'success');
+  showToast('Export berhasil! ' + sizeMB + ' MB ✓', 'success');
 }
 
 downloadBtn.addEventListener('click', () => {
-  if (!outputBlob) return showToast('Proses audio dulu!', 'error');
+  if (!outputBlob) return showToast('Proses dulu!', 'error');
   const orig = audioFile ? audioFile.name.replace(/\.[^.]+$/, '') : 'audio';
-  const outName = `${orig}_${currentSpeed.toFixed(2)}x_kawara.wav`;
-  const url = URL.createObjectURL(outputBlob);
   const a = document.createElement('a');
-  a.href = url;
-  a.download = outName;
+  a.href = URL.createObjectURL(outputBlob);
+  a.download = orig + '_' + currentSpeed.toFixed(2) + 'x_kawara.' + outputExt;
   a.click();
-  setTimeout(() => URL.revokeObjectURL(url), 5000);
+  setTimeout(() => URL.revokeObjectURL(a.href), 5000);
   showToast('Download dimulai ✓', 'success');
 });
 
@@ -1282,12 +655,8 @@ downloadBtn.addEventListener('click', () => {
 // ============================================================
 function resetAll() {
   if (isPlaying) stopPlayback();
-  audioFile = null;
-  audioBuffer = null;
-  audioDuration = 0;
-  currentSpeed = 1.0;
-  outputBlob = null;
-  startOffset = 0;
+  audioFile = audioBuffer = null; audioDuration = 0; currentSpeed = 1.0;
+  outputBlob = null; startOffset = 0;
   fileInfo.classList.remove('show');
   uploadZone.style.display = '';
   waveformWrap.classList.remove('show');
@@ -1297,12 +666,11 @@ function resetAll() {
   speedRange.value = 1.0;
   speedDisplay.textContent = '1.00';
   resultDuration.textContent = '— : —';
-  targetMin.value = '';
-  targetSec.value = '';
+  bitratePill.textContent = '— kbps';
+  targetMin.value = ''; targetSec.value = '';
   fileInput.value = '';
   renderTemplates();
-  curTimeEl.textContent = '0:00';
-  totalTimeEl.textContent = '0:00';
+  curTimeEl.textContent = '0:00'; totalTimeEl.textContent = '0:00';
 }
 
 // ============================================================
@@ -1310,35 +678,25 @@ function resetAll() {
 // ============================================================
 function setProgress(pct, label) {
   progressFill.style.width = pct + '%';
-  progressPct.textContent  = pct + '%';
+  progressPct.textContent = pct + '%';
   if (label) progressStatus.textContent = label.toUpperCase();
 }
-
 function tick() { return new Promise(r => setTimeout(r, 20)); }
-
 function formatTime(secs) {
   secs = Math.floor(secs);
-  const m = Math.floor(secs / 60);
-  const s = secs % 60;
-  return m + ':' + String(s).padStart(2, '0');
+  return Math.floor(secs / 60) + ':' + String(secs % 60).padStart(2, '0');
 }
-
 function formatBytes(bytes) {
-  if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + ' KB';
-  return (bytes / (1024 * 1024)).toFixed(1) + ' MB';
+  return bytes < 1048576 ? (bytes / 1024).toFixed(1) + ' KB' : (bytes / 1048576).toFixed(1) + ' MB';
 }
-
 let toastTimer;
-function showToast(msg, type='') {
-  toast.textContent = msg;
-  toast.className = 'toast show ' + type;
+function showToast(msg, type = '') {
+  toast.textContent = msg; toast.className = 'toast show ' + type;
   clearTimeout(toastTimer);
   toastTimer = setTimeout(() => toast.classList.remove('show'), 3200);
 }
 
-// ============================================================
 // INIT
-// ============================================================
 renderTemplates();
 </script>
 </body>
